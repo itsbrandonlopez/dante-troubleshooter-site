@@ -133,18 +133,18 @@ TEMPLATE = """<!DOCTYPE html>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Changelog — Dante Troubleshooter Release Notes</title>
-<meta name="description" content="Every Dante Troubleshooter release, straight from GitHub: new walkthroughs, diagnostics, and gear knowledge base updates.">
+<meta name="description" content="Release notes for Dante Troubleshooter, from v0.1.0 onward: what was added, fixed and changed in each version.">
 <meta name="theme-color" content="#000000">
 <link rel="canonical" href="https://dantetroubleshooter.com/changelog/">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dante Troubleshooter">
 <meta property="og:title" content="Dante Troubleshooter Changelog">
-<meta property="og:description" content="Every release, straight from GitHub. New walkthroughs, diagnostics, and gear knowledge with each version.">
+<meta property="og:description" content="What was added, fixed and changed in each version of Dante Troubleshooter.">
 <meta property="og:url" content="https://dantetroubleshooter.com/changelog/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Dante Troubleshooter Changelog">
-<meta name="twitter:description" content="Every release, straight from GitHub.">
+<meta name="twitter:description" content="What was added, fixed and changed in each version.">
 
 <style>
   :root {
@@ -297,7 +297,8 @@ TEMPLATE = """<!DOCTYPE html>
     </nav>
   </div>
   <h1>What's <em>new.</em></h1>
-  <p class="sub">Every release, straight from the source. No marketing gloss — what shipped, what got fixed.</p>
+  <p class="sub">What shipped and what got fixed, from v0.1.0 onward.</p>
+  <p class="sub">Notes for each version describe what it shipped at the time. Some older advice, mostly in the brand and switch notes, was later corrected or removed.</p>
 </header>
 
 <main class="wrap" aria-label="Release history">

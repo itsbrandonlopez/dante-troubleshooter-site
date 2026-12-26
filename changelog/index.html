@@ -4,18 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Changelog — Dante Troubleshooter Release Notes</title>
-<meta name="description" content="Every Dante Troubleshooter release, straight from GitHub: new walkthroughs, diagnostics, and gear knowledge base updates.">
+<meta name="description" content="Release notes for Dante Troubleshooter, from v0.1.0 onward: what was added, fixed and changed in each version.">
 <meta name="theme-color" content="#000000">
 <link rel="canonical" href="https://dantetroubleshooter.com/changelog/">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dante Troubleshooter">
 <meta property="og:title" content="Dante Troubleshooter Changelog">
-<meta property="og:description" content="Every release, straight from GitHub. New walkthroughs, diagnostics, and gear knowledge with each version.">
+<meta property="og:description" content="What was added, fixed and changed in each version of Dante Troubleshooter.">
 <meta property="og:url" content="https://dantetroubleshooter.com/changelog/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Dante Troubleshooter Changelog">
-<meta name="twitter:description" content="Every release, straight from GitHub.">
+<meta name="twitter:description" content="What was added, fixed and changed in each version.">
 
 <style>
   :root {
@@ -168,11 +168,91 @@
     </nav>
   </div>
   <h1>What's <em>new.</em></h1>
-  <p class="sub">Every release, straight from the source. No marketing gloss — what shipped, what got fixed.</p>
+  <p class="sub">What shipped and what got fixed, from v0.1.0 onward.</p>
+  <p class="sub">Notes for each version describe what it shipped at the time. Some older advice, mostly in the brand and switch notes, was later corrected or removed.</p>
 </header>
 
 <main class="wrap" aria-label="Release history">
   <div class="releases">
+<article class="release">
+  <div class="release-head"><h2>v0.6.0</h2><time datetime="2026-12-26T02:54:50Z">Dec 26, 2026</time></div>
+  <div class="release-body">
+<h3>Added</h3>
+<ul>
+<li>Search on the Troubleshoot tab: type what you're seeing and open a matching scenario or step</li>
+<li>If the app crashes, it offers your report back at the next launch, to restore or copy. A normal quit clears the report</li>
+<li>If the app's page breaks, a recovery screen lets you copy the report or restart</li>
+<li>Manufacturer support links in the guides now open in your browser. If a link can't open, the app says why</li>
+<li>Warnings for active Wi-Fi, a second wired port or a VPN name the port and are written to the report</li>
+<li>On a Mac, a scan that finds nothing or a ping with no reply suggests checking the Local Network permission</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li>Dante discovery asked the network the wrong question and could miss devices. It now asks the right one, repeats it during the scan, and lists devices that send only part of their details</li>
+<li>The network scan now shows which addresses replied and which were only remembered by your computer. Before, it counted both as replies</li>
+<li>On networks wider than /24, the network scan now also pings the .254 address, and the isolation check no longer passes when no network port is active</li>
+<li>A check that could not run now says so instead of looking like a failed result. Guides offer Retry check</li>
+<li>A ping that your computer could not send now says so instead of &quot;no reply&quot;</li>
+<li>Discovery, port probes and, on a Mac, ping and the network scan now use the adapter selected on the Dashboard. On Windows, Windows chooses the route for ping and the network scan. Port probes are sent from the adapter's address, and the system chooses their route. Each result says how it was sent</li>
+<li>Discovery answers from outside the selected adapter's subnet no longer count as found</li>
+<li>The port probe refuses anything that is not a whole number from 1 to 65535. Before, 4440abc was tested as 4440</li>
+<li>The subnet comparator answers for each address separately and refuses invalid addresses and masks</li>
+<li>A 169.254 address is no longer shown as a fault by itself</li>
+<li>The isolation check no longer passes when the app cannot tell which ports are Wi-Fi</li>
+<li>Corrected the manufacturer lookup for five hardware address prefixes</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li>Needs macOS 13 or later (it was macOS 12). Windows 10 or later is unchanged</li>
+<li>Network checks in the guides wait until you press Start</li>
+<li>The app starts empty each time. It no longer remembers your adapter or device list, and it deletes the ones saved by 0.5.0</li>
+<li>Each report entry has its own time, result and adapter. Guide choices and subnet comparisons are recorded too</li>
+<li>The subnet comparator has a Compare button</li>
+<li>The &quot;Can't see Dante devices&quot; guide lists which devices answered instead of saying the network is fine</li>
+<li>Corrected guide advice on addressing, redundancy, clocking, routing and hardware</li>
+<li>Guide steps that could interrupt a show now say what to check first and what they affect</li>
+<li>Only one copy of the app runs at a time. Opening it again brings its window forward</li>
+</ul>
+  </div>
+</article>
+<article class="release">
+  <div class="release-head"><h2>v0.5.0</h2><time datetime="2026-08-25T23:14:25Z">Aug 25, 2026</time></div>
+  <div class="release-body">
+<h3>Added</h3>
+<ul>
+<li><strong>Full visual redesign</strong>: black/hairline/mono &quot;show equipment&quot; look — numbered sections, square controls, inversion hover states, terminal-style check readouts with the Live Wire accent</li>
+<li>First-launch beta notice, and a Submit Feedback button (bottom-right on the Dashboard) that emails the support address</li>
+<li>Clickable version number in the sidebar opens the changelog; About panel now lists the product site and changelog</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li>mDNS discovery could crash on networks where the underlying socket object rejects error listeners — scans now always run to completion</li>
+<li>Fast checks no longer flash their status readout for a single frame; every check visibly runs for at least 1.2 seconds</li>
+<li>Dismissed update toasts stay dismissed during a download, and failed downloads offer a retry instead of vanishing</li>
+<li>Vendor identification on macOS fixed for adapters whose ARP entries omit leading zeros</li>
+<li>Windows ping parsing survives locales that translate the word &quot;TTL&quot;</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li>Troubleshooting scenarios load on demand from the picker — smaller bundle, faster startup</li>
+<li>Disabled action buttons rest grey and snap to accent when actionable</li>
+</ul>
+  </div>
+</article>
+<article class="release">
+  <div class="release-head"><h2>v0.4.1</h2><time datetime="2026-08-25T19:54:23Z">Aug 25, 2026</time></div>
+  <div class="release-body">
+<h3>Added</h3>
+<ul>
+<li>Clicking the version number in the sidebar opens the changelog on the web</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li>The About panel showed raw HTML instead of readable text — it now lists the site, tip jar, and changelog as plain links</li>
+<li>Sidebar version number sits back on its own line under the credit</li>
+</ul>
+  </div>
+</article>
 <article class="release">
   <div class="release-head"><h2>v0.4.0</h2><time datetime="2026-08-25T19:24:04Z">Aug 25, 2026</time></div>
   <div class="release-body">

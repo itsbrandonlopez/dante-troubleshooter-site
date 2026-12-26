@@ -4,18 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dante Troubleshooting FAQ — Missing Devices, Dropouts &amp; Clock Sync</title>
-<meta name="description" content="Straight answers to the Dante problems that eat your day: devices not showing up, audio dropouts, clock sync errors, shared redundant switches — and when to stop guessing.">
+<meta name="description" content="Answers to common Dante problems, with links to official guides: devices not showing up, audio dropouts, clocking, redundant switches and d&amp;b amplifiers.">
 <meta name="theme-color" content="#000000">
 <link rel="canonical" href="https://dantetroubleshooter.com/faq/">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dante Troubleshooter">
 <meta property="og:title" content="Dante Troubleshooting FAQ">
-<meta property="og:description" content="Straight answers to the Dante problems that eat your day: missing devices, dropouts, clock sync errors.">
+<meta property="og:description" content="Answers to common Dante problems, with links to official guides: missing devices, dropouts, clocking and redundancy.">
 <meta property="og:url" content="https://dantetroubleshooter.com/faq/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Dante Troubleshooting FAQ">
-<meta name="twitter:description" content="Straight answers to the Dante problems that eat your day: missing devices, dropouts, clock sync errors.">
+<meta name="twitter:description" content="Answers to common Dante problems, with links to official guides: missing devices, dropouts, clocking and redundancy.">
 
 <script type="application/ld+json">
 {
@@ -25,32 +25,50 @@
     {
       "@type": "Question",
       "name": "Why can't I see my Dante devices in Dante Controller?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Discovery is multicast, so this is almost always a network problem, not a gear problem: misconfigured IGMP snooping, devices on a different VLAN or subnet than your machine, a link-local 169.254.x.x address that never got a DHCP lease, or a Wi-Fi/VPN interface isolating your laptop from the Dante VLAN." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Start with the three things Audinate’s setup guide lists: the correct network interface is selected, the computer and the devices are on the same subnet, and the firewall allows Dante Controller. A 169.254.x.x address is not a fault by itself. Dante works with link-local or DHCP addresses, as long as everything is on the same subnet. Discovery uses mDNS, which normally stays inside one subnet or VLAN, so a laptop on the office VLAN will not see devices on the Dante VLAN. Dante Troubleshooter walks you through these one at a time. Its discovery scan shows which devices answered your computer, to compare with Dante Controller."
+      }
     },
     {
       "@type": "Question",
-      "name": "Why does my Dante audio drop out randomly or click and pop?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Clicks and pops are almost always a clocking problem, not a network congestion problem. Two devices fighting to be leader, a console synced to internal while the card expects external (or vice versa), sample rate mismatches, or PTP not surviving the switch fabric." }
+      "name": "Why does my Dante audio drop out or click and pop?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Audinate’s setup guide points to three things for clicks, pops and dropouts: Energy-Efficient Ethernet (EEE) is off, QoS is configured, and the latency setting is high enough for the network. If multicast audio is what drops, check whether IGMP snooping is on without a querier. Check clocking too: look at Clock Status in Dante Controller for the leader and for any device that is not in sync, and check that sample rate and pull-up/down match at both ends. The report in Dante Troubleshooter records the time and result of each check the app finishes. It does not listen for dropouts, so note when they happen."
+      }
     },
     {
       "@type": "Question",
       "name": "Why is my Yamaha console fighting me on Dante clocking?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Yamaha CL/QL consoles default to internal clock and use Console IDs that don't always match what you'd expect on the Dante side. If the desk is set to internal while something else is leader, you'll get intermittent clicks and pops rather than a clean failure." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Read the settings before you change them. Yamaha’s CL/QL design guide says the default is to use Dante at 48 kHz as the clock source, but a console in a working rig may have been set differently. Compare the clock source, sample rate and external-sync setting on the console with Clock Status in Dante Controller. If you are not sure which device is meant to lead, record both and ask the system owner before changing either. Dante Troubleshooter has a short note for this step."
+      }
     },
     {
       "@type": "Question",
       "name": "Can primary and secondary Dante networks share one switch?",
-      "acceptedAnswer": { "@type": "Answer", "text": "No. Primary and secondary are meant to be physically separate networks. Sharing one switch means one IGMP misconfiguration takes out both paths at once — exactly what redundancy exists to prevent." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not if you want protection from a switch failure. Audinate says not to run both networks through one switch without VLANs, and to use separate switches for each. Two VLANs on one switch protect you from a cable failure only: Audinate’s best practices guide calls that switch a single point of failure. Never link the primary and secondary networks together, even with one cable. The redundant networks guide in the app helps you trace whether both paths share a switch."
+      }
     },
     {
       "@type": "Question",
       "name": "Why don't my d&b amps show up on the Dante network?",
-      "acceptedAnswer": { "@type": "Answer", "text": "With a d&b DS100 system, amps behind the failsafe/monitoring layer may never appear as Dante endpoints even when everything is working. The DS100's status LEDs tell a different story than Dante Controller does." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on the model. Some d&b amplifiers, such as the 5D, have Dante inputs. Others take their audio from a bridge such as the DS10, and then the bridge is the Dante device, not the amplifier. Find the exact amplifier model and what feeds it, then look for that device in Dante Controller before you suspect the amplifier."
+      }
     },
     {
       "@type": "Question",
       "name": "Do I still need Dante Controller if I have Dante Troubleshooter?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Dante Controller is free and it's where you route audio and watch clock status live. Dante Troubleshooter complements it: faster discovery scans, isolation checks, subnet comparison, guided walkthroughs, and manufacturer quirks baked in." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Dante Controller is free, and it is where you route audio and watch clock status. Dante Troubleshooter sits beside it: guided steps that explain the why, a network scan, a Dante discovery scan, an isolation check, ping and UDP probes, a subnet comparator and a report you can copy into a ticket. It does not route audio or change your devices."
+      }
     }
   ]
 }
@@ -219,7 +237,7 @@
     </nav>
   </div>
   <h1>Dante problems, <em>answered.</em></h1>
-  <p class="sub">The questions every tech asks under pressure, answered straight. No forum spelunking required.</p>
+  <p class="sub">Common questions under pressure, answered with links to the makers’ own guides.</p>
 </header>
 
 <main class="wrap" aria-label="Frequently asked questions">
@@ -227,47 +245,48 @@
 
     <div class="qa">
       <h2>Why can't I see my Dante devices in Dante Controller?</h2>
-      <p>Discovery runs on multicast, so this is almost always a <strong>network problem wearing a gear costume</strong>. In order of likelihood:</p>
-      <p><strong>IGMP snooping misconfigured</strong> on one of the switches — the most common culprit by a wide margin. <strong>VLAN mismatch</strong>: mDNS doesn't cross VLANs, so if your laptop landed on the office VLAN while the stageboxes live on the Dante VLAN, you're invisible to each other. <strong>Link-local limbo</strong>: a device stuck on a 169.254.x.x address never got a DHCP lease. <strong>Isolation</strong>: Wi-Fi client isolation, a VPN, or a dual-homed machine quietly pulling your controller off the network you meant to be on.</p>
-      <p>The fix starts with knowing which of those it is — which is what the subnet scan and isolation check are for.</p>
+      <p>Start with the three things <a href="https://support.getdante.com/hc/en-gb/articles/6630279806239-Dante-Setup-Guide" target="_blank" rel="noopener" style="text-decoration:underline">Audinate’s setup guide</a> lists: the correct network interface is selected, the computer and the devices are on the same subnet, and the firewall allows Dante Controller.</p>
+      <p>A 169.254.x.x address is <strong>not a fault by itself</strong>. Dante works with link-local or DHCP addresses, as long as everything is on the same subnet. Discovery uses mDNS, which normally stays inside one subnet or VLAN, so a laptop on the office VLAN will not see devices on the Dante VLAN.</p>
+      <p>Dante Troubleshooter walks you through these one at a time. Its discovery scan shows which devices answered your computer, to compare with Dante Controller.</p>
     </div>
 
     <div class="qa">
-      <h2>Why does my Dante audio drop out randomly — clicks and pops?</h2>
-      <p>Clicks and pops are almost always a <strong>clocking problem</strong>, not a bandwidth problem. Two devices both convinced they're the leader. A console synced to internal while its Dante card expects external (or the reverse). A sample rate mismatch nobody noticed until the second act. Or PTP traffic not surviving the switch fabric because flow control, QoS, or spanning-tree settings were left at factory defaults.</p>
-      <p>The annoying part: it usually sounds fine until it isn't. The diagnostics log timestamps precisely so you can correlate the dropouts with what changed.</p>
+      <h2>Why does my Dante audio drop out or click and pop?</h2>
+      <p><a href="https://support.getdante.com/hc/en-gb/articles/6630279806239-Dante-Setup-Guide" target="_blank" rel="noopener" style="text-decoration:underline">Audinate’s setup guide</a> points to three things for clicks, pops and dropouts: <strong>Energy-Efficient Ethernet (EEE) is off</strong>, QoS is configured, and the latency setting is high enough for the network. If multicast audio is what drops, check whether IGMP snooping is on without a querier.</p>
+      <p>Check clocking too: look at Clock Status in Dante Controller for the leader and for any device that is not in sync, and check that sample rate and pull-up/down match at both ends.</p>
+      <p>The report in Dante Troubleshooter records the time and result of each check the app finishes. It does not listen for dropouts, so note when they happen.</p>
     </div>
 
     <div class="qa">
-      <h2>Why is my Yamaha console fighting me on clocking?</h2>
-      <p>CL/QL desks ship with opinions. They default to internal clock, and the Console ID situation doesn't always line up with what Dante Controller shows you. The result is the classic intermittent click instead of a clean, obvious failure — the worst kind of problem to chase during changeover.</p>
-      <p>The walkthrough covers the defaults, the IDs, and which box should be telling whom what time it is.</p>
+      <h2>Why is my Yamaha console fighting me on Dante clocking?</h2>
+      <p>Read the settings before you change them. <a href="https://download.yamaha.com/files/tcm:39-1251310" target="_blank" rel="noopener" style="text-decoration:underline">Yamaha’s CL/QL design guide</a> says the default is to use Dante at 48 kHz as the clock source, but a console in a working rig may have been set differently.</p>
+      <p>Compare the clock source, sample rate and external-sync setting on the console with Clock Status in Dante Controller. If you are not sure which device is meant to lead, record both and ask the system owner before changing either. Dante Troubleshooter has a short note for this step.</p>
     </div>
 
     <div class="qa">
       <h2>Can primary and secondary Dante networks share one switch?</h2>
-      <p>No. We get why it's tempting — one switch, two VLANs, half the hardware budget. But primary and secondary exist so a single point of failure can't take down both paths. Share a switch and <strong>one IGMP misconfiguration takes out primary and secondary simultaneously</strong>, ideally mid-show.</p>
-      <p>This scenario has its own guided walkthrough, because someone will try it anyway.</p>
+      <p>Not if you want protection from a switch failure. <a href="https://support.getdante.com/hc/en-gb/articles/6530425472159-Setting-Primary-Secondary-redundant-networks" target="_blank" rel="noopener" style="text-decoration:underline">Audinate</a> says not to run both networks through one switch without VLANs, and to use separate switches for each.</p>
+      <p>Two VLANs on one switch protect you from a cable failure only: <a href="https://www.getdante.com/wp-content/uploads/2025/04/Best-Practices-Guide-2.0_V3.pdf" target="_blank" rel="noopener" style="text-decoration:underline">Audinate’s best practices guide</a> calls that switch a single point of failure. Never link the primary and secondary networks together, even with one cable. The redundant networks guide in the app helps you trace whether both paths share a switch.</p>
     </div>
 
     <div class="qa">
       <h2>Why don't my d&amp;b amps show up on the Dante network?</h2>
-      <p>With a DS100-based system, amplifiers behind the failsafe/monitoring layer can be perfectly healthy and still never appear as Dante endpoints. The DS100's status LEDs are the source of truth there, and they tell a different story than Dante Controller does.</p>
-      <p>If you didn't know that, you've probably replaced an amp that was fine. It's okay. It happens to everyone once.</p>
+      <p>It depends on the model. Some d&amp;b amplifiers, such as the <a href="https://www.dbaudio.com/global/en/products/amplifiers/5d/" target="_blank" rel="noopener" style="text-decoration:underline">5D</a>, have Dante inputs. Others take their audio from a bridge such as the <a href="https://www.dbaudio.com/global/en/products/processing-and-matrix/ds10/" target="_blank" rel="noopener" style="text-decoration:underline">DS10</a>, and then the bridge is the Dante device, not the amplifier.</p>
+      <p>Find the exact amplifier model and what feeds it, then look for that device in Dante Controller before you suspect the amplifier.</p>
     </div>
 
     <div class="qa">
       <h2>Do I still need Dante Controller if I have Dante Troubleshooter?</h2>
-      <p>Yes — and we're not going to pretend otherwise. Dante Controller is free, it's excellent at routing, and nothing else shows you live clock status the way it does.</p>
-      <p>Dante Troubleshooter picks up where it stops: full subnet scans in seconds, honest ping and UDP probes, isolation checks, subnet comparison, guided fixes that explain the <em>why</em>, and the manufacturer quirks that never make it into the manual. Route with Controller. Diagnose with us.</p>
+      <p>Yes. Dante Controller is free, and it is where you route audio and watch clock status.</p>
+      <p>Dante Troubleshooter sits beside it: guided steps that explain the <em>why</em>, a network scan, a Dante discovery scan, an isolation check, ping and UDP probes, a subnet comparator and a report you can copy into a ticket. It does not route audio or change your devices.</p>
     </div>
 
   </div>
 
   <div class="endnote">
-    <p>Six failure modes, forty-eight screens, and the field knowledge to back them up. Doors are in 40 minutes.</p>
+    <p>Six problems, forty-seven screens, one step at a time. Doors are in 40 minutes.</p>
     <div class="cta-row">
-      <a class="cta" data-dl="mac-arm" href="https://github.com/itsbrandonlopez/dante-troubleshooter-site/releases/latest/download/Dante-Troubleshooter-mac-arm64.dmg" download>Download for Mac</a>
+      <a class="cta" data-dl="mac-arm" href="https://github.com/itsbrandonlopez/dante-troubleshooter-site/releases/latest/download/Dante-Troubleshooter-mac-arm64.dmg" download>Download for Apple silicon Mac</a>
       <a class="cta-alt" data-dl="mac-intel" href="https://github.com/itsbrandonlopez/dante-troubleshooter-site/releases/latest/download/Dante-Troubleshooter-mac-x64.dmg" download>Intel Mac</a>
       <a class="cta-alt" data-dl="win" href="https://github.com/itsbrandonlopez/dante-troubleshooter-site/releases/latest/download/Dante-Troubleshooter-windows-x64.exe" download>Windows</a>
     </div>

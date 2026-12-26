@@ -3,19 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dante Gear Coverage — Yamaha, Allen &amp; Heath, DiGiCo, Midas, Q-SYS &amp; More</title>
-<meta name="description" content="Dante Troubleshooter's knowledge tree covers the quirks that never make it into the manual: Yamaha CL/QL, Allen &amp; Heath dLive, DiGiCo DMI cards, Midas, Behringer, Shure, Q-SYS, NEXO, d&amp;b — plus Netgear, Cisco, UniFi and Luminex switch configs.">
+<title>Dante Gear Notes — Yamaha, Allen &amp; Heath, DiGiCo, Midas, Shure &amp; More</title>
+<meta name="description" content="Brand-specific notes in Dante Troubleshooter: what to check on Yamaha, Allen &amp; Heath, DiGiCo, Midas, Behringer, Shure, NEXO and d&amp;b gear, plus support links for common switch makers.">
 <meta name="theme-color" content="#000000">
 <link rel="canonical" href="https://dantetroubleshooter.com/gear/">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dante Troubleshooter">
 <meta property="og:title" content="Dante Troubleshooter — Gear coverage">
-<meta property="og:description" content="Manufacturer quirks, baked in: Yamaha, Allen &amp; Heath, DiGiCo, Midas, Behringer, Shure, Q-SYS, NEXO, d&amp;b — plus the switch vendors.">
+<meta property="og:description" content="Brand-specific notes: what to check on Yamaha, Allen &amp; Heath, DiGiCo, Midas, Behringer, Shure, NEXO and d&amp;b gear.">
 <meta property="og:url" content="https://dantetroubleshooter.com/gear/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Dante Troubleshooter — Gear coverage">
-<meta name="twitter:description" content="Manufacturer quirks, baked in: Yamaha, Allen &amp; Heath, DiGiCo, Midas, Behringer, Shure, Q-SYS, NEXO, d&amp;b — plus the switch vendors.">
+<meta name="twitter:description" content="Brand-specific notes: what to check on Yamaha, Allen &amp; Heath, DiGiCo, Midas, Behringer, Shure, NEXO and d&amp;b gear.">
 
 <style>
   :root {
@@ -240,82 +240,84 @@
       <a href="https://itsbrandonlopez.github.io/personal-site/">Made by Brandon</a>
     </nav>
   </div>
-  <h1>Brand quirks, <em>baked in.</em></h1>
-  <p class="sub">Every manufacturer ships opinions about clocking, addressing, and what "plug and play" means. The knowledge tree knows them, so you don't have to learn them mid-show.</p>
+  <h1>What to check, <em>by brand.</em></h1>
+  <p class="sub">Some steps in the app have a short note for a manufacturer. Some link to official pages; others are things to check, not answers.</p>
 </header>
 
 <main class="wrap">
 
   <section aria-labelledby="brands-h">
     <div class="section-head">
-      <h2 id="brands-h">In the tree.</h2>
-      <p>Audio &amp; console makers — the gotchas that never made it into any manual.</p>
+      <h2 id="brands-h">In the app.</h2>
+      <p>Audio &amp; console makers — what the notes cover.</p>
     </div>
     <div class="grid">
 
       <div class="cell">
-        <span class="label">Consoles</span>
+        <span class="label">Consoles &amp; I/O</span>
         <h3>Yamaha</h3>
-        <p>The desk has opinions about who tells time.</p>
+        <p>Read the settings before changing them.</p>
         <ul>
-          <li>CL / QL / DM3 / DM7 clocking defaults &amp; Console IDs</li>
-          <li>MY16-AUD2 &amp; RSio64-D card quirks</li>
-        </ul>
-      </div>
-
-      <div class="cell">
-        <span class="label">Consoles</span>
-        <h3>Allen &amp; Heath</h3>
-        <p>Clock chains have rules. Static IPs have traps.</p>
-        <ul>
-          <li>dLive / Avantis / SQ clock-chain rules</li>
-          <li>Static IP traps — including the link-local 169.254 surprise</li>
+          <li>Tio1608-D — switch settings, from its owner's manual</li>
+          <li>CL / QL / DM3 / DM7 — the rate, clock source and external-sync settings to read first</li>
         </ul>
       </div>
 
       <div class="cell">
         <span class="label">Consoles &amp; I/O</span>
-        <h3>DiGiCo</h3>
-        <p>Channel counts change when the sample rate does.</p>
+        <h3>Allen &amp; Heath</h3>
+        <p>The exact expander matters.</p>
         <ul>
-          <li>DMI card counts at 96k — why your channel math stops adding up</li>
-          <li>Orange Box hierarchy</li>
+          <li>DX168 is an expander; DT168 is a Dante interface</li>
+          <li>Find which one appears in Dante Controller before applying clock advice</li>
         </ul>
       </div>
 
       <div class="cell">
         <span class="label">Consoles</span>
+        <h3>DiGiCo</h3>
+        <p>Compare the host with its Dante card.</p>
+        <ul>
+          <li>Clock source, rate and pull-up/down on both</li>
+          <li>Check the card's channel count at your sample rate</li>
+        </ul>
+      </div>
+
+      <div class="cell">
+        <span class="label">Consoles &amp; I/O</span>
         <h3>Midas / Behringer</h3>
-        <p>Two badges, one bloodline — and the clocking habits that come with it.</p>
+        <p>Not every stagebox is a Dante device.</p>
+        <ul>
+          <li>The DL16 is listed with AES50 audio — check the exact model</li>
+        </ul>
       </div>
 
       <div class="cell">
         <span class="label">Wireless</span>
         <h3>Shure</h3>
-        <p>Receivers that show up late to the discovery party.</p>
-      </div>
-
-      <div class="cell">
-        <span class="label">Platforms</span>
-        <h3>Q-SYS <span style="color:var(--faint); font-size:0.7em;">(QSC)</span></h3>
-        <p>When the DSP wants to run the network its way.</p>
+        <p>Check the exact receiver.</p>
+        <ul>
+          <li>QLXD4 — 10/100 Ethernet and analog audio outputs</li>
+          <li>ULXD4D and ULXD4Q — Dante</li>
+        </ul>
       </div>
 
       <div class="cell">
         <span class="label">Amps</span>
         <h3>NEXO</h3>
-        <p>The card is not optional.</p>
+        <p>Is the amplifier the Dante device, or its card?</p>
         <ul>
-          <li>NXDT104 card requirement before anything shows up</li>
+          <li>Links to the NXDT104 Dante card for NXAMP</li>
         </ul>
       </div>
 
       <div class="cell">
         <span class="label">Processors &amp; amps</span>
         <h3>d&amp;b audiotechnik</h3>
-        <p>The LEDs are telling the truth. Dante Controller isn't.</p>
+        <p>Is the amplifier the Dante device, or a bridge?</p>
         <ul>
-          <li>DS100 failsafe LEDs — why healthy amps never appear as endpoints</li>
+          <li>Links to the DS10 audio network bridge</li>
+          <li>DS100 — what to record from its LEDs before contacting support</li>
         </ul>
       </div>
 
@@ -325,22 +327,24 @@
   <section aria-labelledby="network-h">
     <div class="section-head">
       <h2 id="network-h">On the wire.</h2>
-      <p>Network vendors — switch configs we speak by name.</p>
+      <p>Network vendors — links to their support pages.</p>
     </div>
     <div class="chips">
       <span class="chip">NETGEAR</span>
       <span class="chip">CISCO</span>
       <span class="chip">UNIFI (UBIQUITI)</span>
-      <span class="chip">LUMINEX GIGACORE</span>
+      <span class="chip">LUMINEX</span>
+      <span class="chip">YAMAHA</span>
+      <span class="chip">Q-SYS (QSC)</span>
     </div>
-    <p class="fine">Coverage grows with every release — the tree is built from field experience, not scraped documentation. If a brand you fight with isn't here yet, tell us: support@dantetroubleshooter.com.</p>
+    <p class="fine">The app does not include switch configurations. If a brand you fight with isn't here yet, tell us: support@dantetroubleshooter.com.</p>
   </section>
 
   <section aria-label="Download">
     <div class="endnote" style="display:flex; justify-content:space-between; align-items:center; gap:24px; flex-wrap:wrap;">
-      <p style="max-width:520px; font-size:0.95rem; line-height:1.55; color:var(--muted);">Pick your symptom, run the diagnostics, get the quirk explained before doors.</p>
+      <p style="max-width:520px; font-size:0.95rem; line-height:1.55; color:var(--muted);">Pick your symptom, run the checks, know what to look at next.</p>
       <div class="cta-row">
-        <a class="cta" data-dl="mac-arm" href="https://github.com/itsbrandonlopez/dante-troubleshooter-site/releases/latest/download/Dante-Troubleshooter-mac-arm64.dmg" download>Download for Mac</a>
+        <a class="cta" data-dl="mac-arm" href="https://github.com/itsbrandonlopez/dante-troubleshooter-site/releases/latest/download/Dante-Troubleshooter-mac-arm64.dmg" download>Download for Apple silicon Mac</a>
         <a class="cta-alt" data-dl="mac-intel" href="https://github.com/itsbrandonlopez/dante-troubleshooter-site/releases/latest/download/Dante-Troubleshooter-mac-x64.dmg" download>Intel Mac</a>
         <a class="cta-alt" data-dl="win" href="https://github.com/itsbrandonlopez/dante-troubleshooter-site/releases/latest/download/Dante-Troubleshooter-windows-x64.exe" download>Windows</a>
       </div>

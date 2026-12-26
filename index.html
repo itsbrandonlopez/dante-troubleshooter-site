@@ -3,20 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dante Troubleshooter — Fix Dante Network Problems Fast</title>
-<meta name="description" content="Guided troubleshooting and real diagnostics for Dante networks. Find missing devices, fix clock sync and audio dropouts — 40 minutes before doors.">
+<title>Dante Troubleshooter — Guided Checks for Dante Network Problems</title>
+<meta name="description" content="Guided troubleshooting and network checks for Dante audio networks: missing devices, clock sync trouble and audio dropouts. Free for Mac and Windows.">
 <meta name="theme-color" content="#000000">
 <link rel="canonical" href="https://dantetroubleshooter.com/">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dante Troubleshooter">
 <meta property="og:title" content="Dante Troubleshooter — The panic button for Dante networks">
-<meta property="og:description" content="Find missing Dante devices, fix clock sync, stop audio dropouts. Real diagnostics plus field knowledge for Yamaha, Allen &amp; Heath, DiGiCo, d&amp;b and more.">
+<meta property="og:description" content="Guided checks for missing Dante devices, clock sync trouble and audio dropouts, plus brand-specific notes on what to check.">
 <meta property="og:url" content="https://dantetroubleshooter.com/">
 <meta property="og:image" content="https://dantetroubleshooter.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Dante Troubleshooter — The panic button for Dante networks">
-<meta name="twitter:description" content="Find missing devices, fix clock sync, stop audio dropouts. Guided troubleshooting for Dante networks.">
+<meta name="twitter:description" content="Guided checks for missing devices, clock sync trouble and audio dropouts on Dante networks.">
 
 <script type="application/ld+json">
 {
@@ -24,8 +24,8 @@
   "@type": "SoftwareApplication",
   "name": "Dante Troubleshooter",
   "applicationCategory": "MultimediaApplication",
-  "operatingSystem": "macOS 12+, Windows 10/11",
-  "description": "Guided troubleshooting and real network diagnostics for Dante audio networks, with baked-in field knowledge for Yamaha, Allen & Heath, DiGiCo, d&b audiotechnik and NEXO.",
+  "operatingSystem": "macOS 13+, Windows 10/11",
+  "description": "Guided troubleshooting and network checks for Dante audio networks, with brand-specific notes for Yamaha, Allen & Heath, DiGiCo, d&b audiotechnik, NEXO, Shure, Midas and Behringer.",
   "url": "https://dantetroubleshooter.com/",
   "downloadUrl": "https://github.com/itsbrandonlopez/dante-troubleshooter-site/releases/latest/download/Dante-Troubleshooter-mac-arm64.dmg",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -339,11 +339,11 @@
   </div>
   <h1>The panic button for <em>Dante</em> networks.</h1>
   <div class="sub">
-    <p>Missing devices, broken clocking, mystery dropouts — diagnosed in minutes. Here's what we found, here's what it means, here's your next move.</p>
+    <p>Missing devices, clock trouble, mystery dropouts. Guided steps and network checks that say what was checked, what was seen and what to try next.</p>
     <div class="cta-block">
-      <span class="label">Current release &middot; v0.4.0</span>
+      <span class="label">Current release &middot; v0.6.0</span>
       <div class="cta-row">
-        <a class="cta" data-dl="mac-arm" href="https://github.com/itsbrandonlopez/dante-troubleshooter-site/releases/latest/download/Dante-Troubleshooter-mac-arm64.dmg" download>Download for Mac</a>
+        <a class="cta" data-dl="mac-arm" href="https://github.com/itsbrandonlopez/dante-troubleshooter-site/releases/latest/download/Dante-Troubleshooter-mac-arm64.dmg" download>Download for Apple silicon Mac</a>
         <a class="cta-alt" data-dl="mac-intel" href="https://github.com/itsbrandonlopez/dante-troubleshooter-site/releases/latest/download/Dante-Troubleshooter-mac-x64.dmg" download>Intel Mac</a>
         <a class="cta-alt" data-dl="win" href="https://github.com/itsbrandonlopez/dante-troubleshooter-site/releases/latest/download/Dante-Troubleshooter-windows-x64.exe" download>Windows</a>
       </div>
@@ -354,54 +354,54 @@
 <section class="wrap" aria-labelledby="inside-h">
   <div class="section-head">
     <h2 id="inside-h">What's inside.</h2>
-    <p>Six failure modes. Forty-eight screens. Zero forum spelunking.</p>
+    <p>Six problems. Forty-seven screens.</p>
   </div>
   <div class="grid">
 
     <div class="cell">
-      <div class="status"><span class="label">01</span><i>Guided fixes</i></div>
+      <div class="status"><span class="label">01</span><i>Guided steps</i></div>
       <h3>Walkthroughs that explain the why.</h3>
-      <p>Pick your symptom, run the diagnostics, move forward one step at a time:</p>
+      <p>Pick your symptom and move one step at a time. Checks that send traffic to the network wait until you press Start:</p>
       <ul>
         <li>Can't see Dante devices</li>
         <li>Clock sync problems</li>
-        <li>Routing &amp; audio dropouts</li>
+        <li>Routing &amp; audio problems</li>
         <li>DVS &amp; recording rigs</li>
-        <li>Redundant networks sharing one switch</li>
-        <li>Firmware panics &amp; stuck updates</li>
+        <li>Redundant networks</li>
+        <li>Firmware problems</li>
       </ul>
     </div>
 
     <div class="cell">
       <div class="status"><span class="label">02</span><i>Real diagnostics</i></div>
       <h3>Not a checklist PDF.</h3>
-      <p>The app actually talks to your network:</p>
+      <p>What the app can check from your computer:</p>
       <ul>
-        <li>Full subnet scan in ~5 seconds — IP, MAC, vendor, hostname</li>
-        <li>mDNS discovery scan, same mechanism as Dante Controller</li>
-        <li>Isolation check for Wi-Fi, VPNs, dual-homed machines</li>
-        <li>Ping &amp; UDP port probes with honest results</li>
-        <li>Subnet comparator — can these two IPs even see each other?</li>
+        <li>Network scan — pings up to 254 addresses around your computer and shows which replied and which were only remembered</li>
+        <li>Dante discovery scan by mDNS — one observation, to compare with Dante Controller</li>
+        <li>Isolation check — flags active Wi-Fi and cautions about a second wired port or a VPN, where it can tell which ports those are</li>
+        <li>Ping &amp; UDP port probes that say when a check could not run</li>
+        <li>Subnet comparator — does each address treat the other as on its own subnet?</li>
       </ul>
     </div>
 
     <div class="cell">
-      <div class="status"><span class="label">03</span><i>Field knowledge</i></div>
-      <h3>Brand quirks, baked in.</h3>
-      <p>The manufacturer gotchas that never make it into the manual:</p>
+      <div class="status"><span class="label">03</span><i>Brand notes</i></div>
+      <h3>What to check, by brand.</h3>
+      <p>Short notes inside the steps. Some link to official pages; others are things to check:</p>
       <ul>
-        <li>Yamaha CL/QL clocking defaults &amp; Console IDs</li>
-        <li>Allen &amp; Heath clock-chain rules &amp; static IP traps</li>
-        <li>DiGiCo DMI counts at 96k, Orange Box hierarchy</li>
-        <li>d&amp;B DS100 failsafe LEDs — why amps never appear</li>
-        <li>NEXO NXDT104 card requirement</li>
+        <li>Yamaha — Tio1608-D switch settings, and what to read on a console before changing its clock</li>
+        <li>Allen &amp; Heath — which expander or interface is the Dante one</li>
+        <li>DiGiCo — what to compare on the host and its Dante card</li>
+        <li>d&amp;b audiotechnik and NEXO — which amplifier, card or bridge is the Dante endpoint</li>
+        <li>Shure, Midas and Behringer — check the exact model before treating it as a Dante device</li>
       </ul>
     </div>
 
     <div class="cell">
       <div class="status"><span class="label">04</span><i>Escalation</i></div>
       <h3>Reports that make you look organized.</h3>
-      <p>Every diagnostic gets logged with timestamps. When you finally have to call someone, hit Copy Report and paste the whole session into your ticket.</p>
+      <p>Every check that finishes is logged with its time and result. When you finally have to call someone, hit Copy Report and paste the whole session into your ticket.</p>
       <p>Vendor support will think you're organized. You're not. You just have this app.</p>
     </div>
 
@@ -411,7 +411,7 @@
 <section class="wrap" aria-labelledby="who-h">
   <div class="section-head">
     <h2 id="who-h">Who it's for.</h2>
-    <p>Honest scope beats inflated claims.</p>
+    <p>People who need the next step, now.</p>
   </div>
   <div class="two-col">
     <div>
@@ -428,7 +428,7 @@
       <h3>Not for:</h3>
       <ul>
         <li>Network engineers who enjoy suffering</li>
-        <li>People whose answer is "just use Dante Domain Manager" — it isn't helpful in a field scenario, and we both know it</li>
+        <li>Anyone planning a Dante network across several subnets — that calls for Audinate's own design guides and tools such as Dante Domain Manager</li>
       </ul>
     </div>
   </div>
@@ -437,17 +437,17 @@
 <section class="wrap" aria-labelledby="install-h">
   <div class="section-head">
     <h2 id="install-h">Install.</h2>
-    <p>macOS 12 or later (Apple Silicon or Intel) &middot; Windows 10/11 x64.</p>
+    <p>Needs macOS 13 or later (Apple silicon or Intel) &middot; Windows 10/11 x64.</p>
   </div>
   <div class="steps">
-    <div class="step"><p><strong>Grab the installer</strong> — the buttons up top always have the latest version.</p></div>
-    <div class="step" data-os="mac"><p>Unzip and drag <strong>Dante Troubleshooter.app</strong> to Applications.</p></div>
+    <div class="step"><p><strong>Grab the installer</strong> — the buttons up top always have the latest release.</p></div>
+    <div class="step" data-os="mac"><p>Open the DMG and drag <strong>Dante Troubleshooter</strong> to Applications.</p></div>
     <div class="step" data-os="win"><p>Run the installer and follow the prompts.</p></div>
-    <div class="step" data-os="mac"><p><strong>First launch:</strong> macOS will complain we're unsigned — like all the best touring crews. Right-click → Open → Open, or approve via System Settings → Privacy &amp; Security → <strong>Open Anyway</strong>. One time only.</p></div>
-    <div class="step" data-os="win"><p><strong>First launch:</strong> SmartScreen will wave you down — <strong>More info</strong> → <strong>Run anyway</strong>. One time only.</p></div>
+    <div class="step" data-os="mac"><p><strong>First launch:</strong> the app is notarized by Apple. If macOS asks to let it find devices on your local network, choose <strong>Allow</strong> — discovery needs it.</p></div>
+    <div class="step" data-os="win"><p><strong>SmartScreen:</strong> the installer is unsigned, so Windows may show a warning — <strong>More info</strong> → <strong>Run anyway</strong>. It can appear again with a new version, and a managed computer may block it.</p></div>
     <div class="step"><p><strong>Plug into the network</strong> and pick your symptom. Doors are in 40 minutes. You've got this.</p></div>
   </div>
-  <p class="fine">Dante Troubleshooter is an independent tool and is not affiliated with, endorsed by, or sponsored by Audinate, Yamaha, Allen &amp; Heath, DiGiCo, d&amp;b audiotechnik, NEXO, or anyone else whose gear has ever ruined your day. Dante is a trademark of Audinate Pty Ltd. Your switch's IGMP snooping misconfiguration is not our fault — but it is now diagnosable.</p>
+  <p class="fine">Dante Troubleshooter is an independent tool and is not affiliated with, endorsed by, or sponsored by Audinate, Yamaha, Allen &amp; Heath, DiGiCo, d&amp;b audiotechnik, NEXO, or anyone else whose gear has ever ruined your day. Dante is a trademark of Audinate Pty Ltd. Your switch's IGMP snooping misconfiguration is not our fault.</p>
 </section>
 
 <footer class="wrap">
